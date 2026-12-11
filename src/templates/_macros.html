@@ -1,0 +1,78 @@
+{#- Componentes reutilizáveis -#}
+{% from "_icones.html" import icone %}
+
+{% macro imagem_produto(p, r, lazy=true) -%}
+{%- if p.imagem -%}
+<img src="{{ r }}{{ p.imagem }}" alt="{{ p.nome }}" width="600" height="600"{% if lazy %} loading="lazy"{% endif %}>
+{%- else -%}
+<img src="{{ r }}{{ p.ilustracao or ('img/' ~ p.icone ~ '.svg') }}" alt="" width="600" height="600"{% if lazy %} loading="lazy"{% endif %}><small>Imagem ilustrativa</small>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro card(p, r) -%}
+<article class="card" data-product="{{ p.id }}">
+  <a class="card-media" href="{{ r }}produtos/{{ p.id }}.html" tabindex="-1" aria-hidden="true">{{ imagem_produto(p, r) }}</a>
+  <div class="card-body">
+    <span class="cat">{{ p.categoria }}</span>
+    <h3><a href="{{ r }}produtos/{{ p.id }}.html">{{ p.nome }}</a></h3>
+    <span class="ref">Ref. {{ p.referencia }} · {{ p.unidade }}</span>
+    <p class="price"><b>Sob consulta</b>Valor no orçamento</p>
+    <button class="btn outline" type="button" data-add="{{ p.id }}">{{ icone("orcamento") }} Adicionar ao orçamento</button>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro vitrine(titulo, itens, r, link=None, rotulo_link="Ver todos", id=None, fundo=False) -%}
+<section{% if fundo %} class="soft"{% endif %}{% if id %} id="{{ id }}"{% endif %}><div class="wrap">
+  <div class="section-head"><h2>{{ titulo }}</h2>{% if link %}<a class="more" href="{{ r }}{{ link }}">{{ rotulo_link }} →</a>{% endif %}</div>
+  <div class="shelf">
+    <button class="arrow prev" type="button" data-shelf="-1" aria-label="Anteriores">{{ icone("seta-esq") }}</button>
+    <div class="shelf-track">{% for p in itens %}{{ card(p, r) }}{% endfor %}</div>
+    <button class="arrow next" type="button" data-shelf="1" aria-label="Próximos">{{ icone("seta-dir") }}</button>
+  </div>
+</div></section>
+{%- endmacro %}
+
+{% macro trilha(itens, r) -%}
+<nav class="crumbs" aria-label="Você está em"><a href="{{ r }}index.html">Início</a>{% for rotulo, href in itens %} › {% if href %}<a href="{{ r }}{{ href }}">{{ rotulo }}</a>{% else %}<span aria-current="page">{{ rotulo }}</span>{% endif %}{% endfor %}</nav>
+{%- endmacro %}
+
+{% macro faixa_ca(r='') -%}
+<section aria-labelledby="ca-title"><div class="wrap"><div class="info-band">
+<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 4 8 11v14c0 13 8.5 23 20 27 11.5-4 20-14 20-27V11z" fill="#fff" stroke="#277A2C" stroke-width="3" stroke-linejoin="round"/><path d="m19 28 6 6 12-12" fill="none" stroke="#277A2C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h2 id="ca-title">EPI precisa ter Certificado de Aprovação (CA)</h2><p>Pela NR-6, todo EPI vendido no Brasil deve ter CA válido emitido pelo Ministério do Trabalho. Peça o número do CA de cada item no seu orçamento.</p></div>
+<button class="btn" type="button" data-cart>Solicitar orçamento</button>
+</div></div></section>
+{%- endmacro %}
+
+{% macro filtros(categorias, r, atual=None, modo="links") -%}
+{#- modo "links": navega para a página da categoria; modo "filtro": filtra no catálogo (produtos.html) -#}
+<div class="chips" role="group" aria-label="Categorias">
+  {% if modo == "filtro" %}
+  <label><input type="radio" name="cat-m" value="" checked data-cat-radio><span>Todas</span></label>
+  {% for c in categorias if c.total %}<label><input type="radio" name="cat-m" value="{{ c.nome }}" data-cat-radio><span>{{ c.curto }}</span></label>{% endfor %}
+  {% else %}
+  <a href="{{ r }}produtos.html">Todas</a>
+  {% for c in categorias if c.total %}<a href="{{ r }}produtos/{{ c.slug }}.html"{% if atual == c.slug %} aria-current="page"{% endif %}>{{ c.curto }}</a>{% endfor %}
+  {% endif %}
+</div>
+<aside class="filters" aria-label="Filtros">
+  <div class="filter-box">
+    <h2>Categorias</h2>
+    <ul class="cat-list">
+      {% if modo == "filtro" %}
+      <li><label><input type="radio" name="cat" value="" checked data-cat-radio><span>Todas</span><small>{{ categorias | sum(attribute="total") }}</small></label></li>
+      {% for c in categorias %}<li><label><input type="radio" name="cat" value="{{ c.nome }}" data-cat-radio{% if not c.total %} disabled{% endif %}><span>{{ c.nome }}</span><small>{{ c.total or "consulta" }}</small></label></li>{% endfor %}
+      {% else %}
+      <li><a href="{{ r }}produtos.html"><span>Todas</span><small>{{ categorias | sum(attribute="total") }}</small></a></li>
+      {% for c in categorias %}<li><a href="{{ r }}produtos/{{ c.slug }}.html"{% if atual == c.slug %} aria-current="page"{% endif %}><span>{{ c.nome }}</span><small>{{ c.total or "consulta" }}</small></a></li>{% endfor %}
+      {% endif %}
+    </ul>
+  </div>
+  <div class="filter-box help-box">
+    <h2>Não achou o que precisa?</h2>
+    <p>Trabalhamos com outros itens sob consulta. Envie sua lista pelo WhatsApp.</p>
+    <button class="btn wa" type="button" data-cart data-focus-notes>Pedir orçamento</button>
+  </div>
+</aside>
+{%- endmacro %}

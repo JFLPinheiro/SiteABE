@@ -1,0 +1,22 @@
+{
+  "_ajuda": "Dados gerais do site. Edite aqui e rode: python ferramentas/build.py",
+  "marca": "Norte E.P.I.S",
+  "empresa": "Araújo Brasílio Equipamentos de Segurança",
+  "cnpj": "",
+  "slogan": "Equipamentos de proteção individual",
+  "descricao": "Botas, luvas, máscaras PFF2, protetores auditivos, óculos e vestimentas de proteção. Solicite seu orçamento pelo WhatsApp, com retirada ou entrega sob consulta.",
+  "whatsapp": "5519989470259",
+  "telefone": "(19) 98947-0259",
+  "email": "pedidos@araujobrasilioepi.com.br",
+  "endereco": "Rua das Begônias, 55 - Nova Piracicaba",
+  "cidade": "Piracicaba",
+  "uf": "SP",
+  "cep": "",
+  "horarios": "8h às 18h",
+  "dominio": "",
+  "caminho_base": "/",
+  "indexar": false,
+  "modoDemonstracao": true,
+  "versao": "0.4.0",
+  "data_versao": "10/12/2026"
+}

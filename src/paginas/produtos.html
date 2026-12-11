@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, trilha, filtros %}
+{% block conteudo %}
+<div class="wrap page-head">
+  {{ trilha([("Produtos", None)], r) }}
+  <h1>Catálogo de EPIs</h1>
+  <p>{{ produtos | length }} produtos para orçamento. Marca, tamanho, CA e valores confirmados no atendimento.</p>
+</div>
+<div class="wrap shop">
+  {{ filtros(categorias, r, modo="filtro") }}
+  <div>
+    <div class="toolbar">
+      <div class="search-in"><label class="sr" for="query">Buscar no catálogo</label><input type="search" id="query" placeholder="Filtrar por nome, material ou referência"></div>
+      <label class="sr" for="sort">Ordenar</label>
+      <select id="sort"><option value="cat">Ordenar: categoria</option><option value="az">Nome: A → Z</option><option value="za">Nome: Z → A</option><option value="ref">Referência</option></select>
+    </div>
+    <p id="result-count" class="result" aria-live="polite">{{ produtos | length }} produtos</p>
+    <div class="grid" id="product-grid">{% for p in produtos %}{{ card(p, r) }}{% endfor %}</div>
+    <div class="empty" id="no-results" hidden><p><b>Nenhum item encontrado.</b></p><p>Também atendemos sob consulta: descreva o que precisa no orçamento.</p><button class="btn" type="button" data-cart data-focus-notes>Pedir orçamento</button></div>
+  </div>
+</div>
+{% endblock %}

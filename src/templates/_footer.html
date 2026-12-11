@@ -1,0 +1,27 @@
+<footer><div class="wrap">
+<div class="foot">
+  <div>
+    <img src="{{ r }}img/logo-norte-epis-branco.svg" alt="{{ site.marca }}" width="210" height="43">
+    <p>Equipamentos de proteção individual para empresas e profissionais. Orçamento pelo WhatsApp, com retirada ou entrega sob consulta.</p>
+  </div>
+  <div><h2>Categorias</h2><ul>
+    {%- for c in categorias[:6] %}<li><a href="{{ r }}produtos/{{ c.slug }}.html">{{ c.nome }}</a></li>{% endfor %}
+  </ul></div>
+  <div><h2>Atendimento</h2><ul>
+    {% if site.telefone %}<li>Tel./WhatsApp: {{ site.telefone }}</li>{% endif %}
+    {% if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+    {% if site.endereco %}<li>{{ site.endereco }} — {{ site.cidade }}/{{ site.uf }}</li>{% endif %}
+    {% if site.horarios %}<li>{{ site.horarios }}</li>{% endif %}
+  </ul></div>
+  <div><h2>Empresa</h2><ul>
+    <li><a href="{{ r }}sobre.html">Sobre</a></li>
+    <li><a href="{{ r }}index.html#empresas">Para empresas</a></li>
+    <li><a href="{{ r }}contato.html#entrega">Entrega e retirada</a></li>
+    <li><a href="{{ r }}privacidade.html">Privacidade</a></li>
+  </ul></div>
+</div>
+<div class="legal"><span>© {{ ano }} {{ site.marca }} · {{ site.empresa }}{% if site.cnpj %} · CNPJ {{ site.cnpj }}{% endif %}</span><span>Versão {{ site.versao }} · {{ site.data_versao }}</span></div>
+</div></footer>
+{%- if site.whatsapp_ok %}
+<a class="wa-float" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Olá! Vim pelo site da ' ~ site.marca ~ ' e gostaria de um orçamento.') | urlencode }}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">{% include "_icone_whatsapp.svg" %}<span>WhatsApp</span></a>
+{%- endif %}

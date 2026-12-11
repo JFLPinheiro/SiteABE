@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_macros.html" import trilha, imagem_produto, vitrine, faixa_ca %}
+{% from "_icones.html" import icone %}
+{% block conteudo %}
+<div class="wrap page-head">
+  {{ trilha([("Produtos", "produtos.html"), (p.categoria, "produtos/" ~ p.icone ~ ".html"), (p.nome, None)], r) }}
+</div>
+<div class="wrap product-grid">
+  <div class="product-media">{{ imagem_produto(p, r, false) }}</div>
+  <div class="product-info">
+    <a class="cat" href="{{ r }}produtos/{{ p.icone }}.html">{{ p.categoria }}</a>
+    <h1>{{ p.nome }}</h1>
+    <span class="ref">Ref. {{ p.referencia }} · vendido por {{ p.unidade }}</span>
+    <div class="price-box"><b>Preço sob consulta</b><span>Adicione ao orçamento e receba valores, disponibilidade e CA pelo WhatsApp.</span></div>
+    <div class="buy">
+      <div class="stepper">
+        <button type="button" data-step="-1" aria-label="Diminuir quantidade">−</button>
+        <label class="sr" for="qty">Quantidade</label>
+        <input id="qty" type="number" min="1" max="999" step="1" value="1" inputmode="numeric">
+        <button type="button" data-step="1" aria-label="Aumentar quantidade">+</button>
+      </div>
+      <button class="btn lg" type="button" data-add="{{ p.id }}" data-qty-from="#qty">{{ icone("orcamento") }} Adicionar ao orçamento</button>
+    </div>
+    {% if site.whatsapp_ok %}<a class="btn light wa-direct" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Olá! Gostaria de um orçamento de: ' ~ p.nome ~ ' (Ref. ' ~ p.referencia ~ ').') | urlencode }}" target="_blank" rel="noopener">{% include "_icone_whatsapp.svg" %} Perguntar sobre este item no WhatsApp</a>{% endif %}
+    <ul class="perks">
+      <li>{{ icone("caminhao") }} Retirada no local ou entrega sob consulta</li>
+      <li>{{ icone("escudo") }} Número do CA informado no orçamento</li>
+      <li>{{ icone("empresa") }} Atendimento para compras de empresas</li>
+    </ul>
+  </div>
+</div>
+<div class="wrap">
+  <div class="details-sec"><h2>Descrição</h2><p>{{ p.descricao }}</p>{% if not p.imagem %}<p class="help">Imagem ilustrativa. Modelo, cor e acabamento podem variar conforme o fabricante.</p>{% endif %}</div>
+  <div class="details-sec"><h2>Especificações</h2>
+    <table class="spec">
+      <tr><th scope="row">Referência</th><td>{{ p.referencia }}</td></tr>
+      <tr><th scope="row">Categoria</th><td>{{ p.categoria }}</td></tr>
+      <tr><th scope="row">Unidade de venda</th><td>{{ p.unidade }}</td></tr>
+      {% if p.material %}<tr><th scope="row">Material</th><td>{{ p.material }}</td></tr>{% endif %}
+      <tr><th scope="row">Marca</th><td>{{ p.marca or "Confirmada no atendimento" }}</td></tr>
+      <tr><th scope="row">CA</th><td>{{ p.ca or "Informado no orçamento" }}</td></tr>
+      <tr><th scope="row">Tamanho / modelo</th><td>{{ p.variacoes | join(", ") }}</td></tr>
+    </table>
+  </div>
+</div>
+{% if relacionados %}{{ vitrine("Você também pode precisar", relacionados, r, "produtos/" ~ p.icone ~ ".html", "Ver categoria", fundo=True) }}{% endif %}
+{{ faixa_ca(r) }}
+{% endblock %}

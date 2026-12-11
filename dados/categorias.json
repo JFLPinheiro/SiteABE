@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "calcado",
+    "nome": "Calçados de segurança",
+    "curto": "Calçados",
+    "texto": "Botas, botinas e acessórios para calçados de segurança.",
+    "pagina": true,
+    "ilustracao": "img/produtos/bota-nobuck-marrom.svg"
+  },
+  {
+    "slug": "luva",
+    "nome": "Luvas de proteção",
+    "curto": "Luvas",
+    "texto": "Luvas para corte, manuseio, construção civil e serviços gerais.",
+    "pagina": true,
+    "ilustracao": "img/produtos/luva-vaqueta.svg"
+  },
+  {
+    "slug": "respirador",
+    "nome": "Proteção respiratória",
+    "curto": "Respiratória",
+    "texto": "Máscaras e respiradores para poeiras e particulados.",
+    "pagina": true,
+    "ilustracao": "img/produtos/mascara-pff2.svg"
+  },
+  {
+    "slug": "auditiva",
+    "nome": "Proteção auditiva",
+    "curto": "Auditiva",
+    "texto": "Protetores tipo plug e abafadores de ruído.",
+    "pagina": true,
+    "ilustracao": "img/produtos/abafador.svg"
+  },
+  {
+    "slug": "oculos",
+    "nome": "Óculos e proteção facial",
+    "curto": "Óculos e face",
+    "texto": "Óculos de segurança e protetores faciais.",
+    "pagina": true,
+    "ilustracao": "img/produtos/oculos.svg"
+  },
+  {
+    "slug": "vestimenta",
+    "nome": "Vestimentas de proteção",
+    "curto": "Vestimentas",
+    "texto": "Aventais, blusões, mangotes, perneiras, coletes e toucas.",
+    "pagina": true,
+    "ilustracao": "img/produtos/colete-refletivo.svg"
+  },
+  {
+    "slug": "acessorios",
+    "nome": "Acessórios",
+    "curto": "Acessórios",
+    "texto": "Itens complementares para o dia a dia de trabalho.",
+    "pagina": true,
+    "ilustracao": "img/produtos/cinta-ergonomica.svg"
+  },
+  {
+    "slug": "capacete",
+    "nome": "Capacetes",
+    "curto": "Capacetes",
+    "texto": "Capacetes e acessórios para proteção da cabeça.",
+    "pagina": true,
+    "ilustracao": "img/capacete.svg"
+  },
+  {
+    "slug": "altura",
+    "nome": "Trabalho em altura",
+    "curto": "Trabalho em altura",
+    "texto": "Cinturões, talabartes e equipamentos para trabalho em altura.",
+    "pagina": true,
+    "ilustracao": "img/altura.svg"
+  }
+]
