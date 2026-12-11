@@ -1,0 +1,25 @@
+<dialog id="quote-dialog" aria-labelledby="quote-title">
+  <div class="modal-head"><h2 id="quote-title" tabindex="-1">Meu orçamento</h2><button class="close" type="button" data-close aria-label="Fechar orçamento">×</button></div>
+  <div class="modal-body">
+    <div class="notice">Adicionar itens não reserva estoque nem confirma compra. Valores, CA e disponibilidade são confirmados pelo atendimento.</div>
+    <div id="cart-items"></div>
+    <form id="quote-form">
+      <div class="field"><label for="mode">Como prefere receber?</label><select id="mode"><option>Retirada no local</option><option>Entrega</option></select></div>
+      <div id="delivery-fields" hidden>
+        <div class="field"><label for="city">Cidade / UF (opcional)</label><input id="city" maxlength="100" autocomplete="address-level2"></div>
+        <div class="field"><label for="cep">CEP (opcional)</label><input id="cep" inputmode="numeric" maxlength="9" pattern="[0-9]{5}-?[0-9]{3}" placeholder="00000-000" autocomplete="postal-code"></div>
+      </div>
+      <div class="field"><label for="notes">Observações (opcional)</label><textarea id="notes" maxlength="1500" placeholder="Informe tamanhos, numerações ou sua lista empresarial."></textarea></div>
+      <p class="help">Cidade, CEP e observações não são salvos no navegador. Revise antes de abrir o WhatsApp.</p>
+      <div class="actions"><button class="btn" type="submit">Revisar mensagem</button><button class="btn light" type="button" id="clear-cart">Limpar itens</button></div>
+    </form>
+    <div id="review" hidden>
+      <h3>Mensagem para revisão</h3>
+      <label class="sr" for="message">Prévia da mensagem</label><textarea class="message" id="message" readonly></textarea>
+      <p class="help" id="wa-note"></p>
+      <div class="actions"><button class="btn" id="send-wa" type="button">Abrir WhatsApp</button><button class="btn light" id="copy-message" type="button">Copiar mensagem</button></div>
+      <p class="help">A mensagem só é enviada quando você confirmar no próprio WhatsApp.</p>
+    </div>
+  </div>
+</dialog>
+<div class="status" id="status" role="status" aria-live="polite"></div>

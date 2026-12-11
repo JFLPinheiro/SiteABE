@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_macros.html" import trilha %}
+{% block conteudo %}
+<div class="wrap page-head">
+  {{ trilha([("Privacidade", None)], r) }}
+  <h1>Aviso de privacidade</h1>
+  <p>Versão preliminar · {{ site.data_versao }}</p>
+</div>
+<section><div class="wrap prose">
+  <p>Este site não possui cadastro, pagamento, envio de formulário ao servidor nem ferramentas de análise ou publicidade.</p>
+  <h2>Lista de orçamento</h2>
+  <p>A lista guarda no seu navegador apenas os identificadores dos itens e as quantidades. Você pode apagá-la em “Limpar itens” ou limpando os dados do site no navegador.</p>
+  <p>Cidade, CEP e observações são usados apenas para montar a mensagem e não são gravados pelo site.</p>
+  <h2>WhatsApp</h2>
+  <p>Ao clicar em “Abrir WhatsApp”, o texto da mensagem é encaminhado ao serviço, que possui regras próprias de privacidade. A mensagem só é enviada quando você confirma no aplicativo.</p>
+  <h2>Hospedagem</h2>
+  <p>O provedor de hospedagem pode registrar dados técnicos de acesso, como endereço IP e data/hora, para segurança e funcionamento do serviço.</p>
+  <h2>Contato</h2>
+  <p>Dúvidas sobre privacidade: {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% else %}canal a definir{% endif %}.</p>
+  <p class="notice">Aviso preliminar. Antes da publicação definitiva, deve ser complementado com identificação do controlador{% if not site.cnpj %} (razão social e CNPJ){% endif %}, finalidades, bases legais, prazos de retenção e direitos do titular previstos na LGPD.</p>
+</div></section>
+{% endblock %}

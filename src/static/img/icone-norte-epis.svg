@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">Norte E.P.I.S</title>
+  <rect width="64" height="64" rx="14" fill="#ffffff"/>
+  <circle cx="32.00" cy="32.00" r="25.25" fill="#ffffff" stroke="#0F3479" stroke-width="3.51"/>
+  <circle cx="32.00" cy="32.00" r="21.56" fill="none" stroke="#3E9636" stroke-width="1.33"/>
+  <line x1="32.00" y1="13.07" x2="32.00" y2="16.93" stroke="#0F3479" stroke-width="1.47" stroke-linecap="round"/>
+  <line x1="50.93" y1="32.00" x2="47.07" y2="32.00" stroke="#0F3479" stroke-width="1.47" stroke-linecap="round"/>
+  <line x1="32.00" y1="50.93" x2="32.00" y2="47.07" stroke="#0F3479" stroke-width="1.47" stroke-linecap="round"/>
+  <line x1="13.07" y1="32.00" x2="16.93" y2="32.00" stroke="#0F3479" stroke-width="1.47" stroke-linecap="round"/>
+  <path d="M45.63 18.37L35.05 35.05L28.95 28.95Z" fill="#0F3479"/>
+  <path d="M18.37 45.63L35.05 35.05L28.95 28.95Z" fill="#3E9636"/>
+  <circle cx="32.00" cy="32.00" r="2.38" fill="#fff" stroke="#0F3479" stroke-width="1.23"/>
+</svg>

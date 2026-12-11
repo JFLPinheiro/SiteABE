@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card, trilha, filtros %}
+{% block conteudo %}
+<div class="wrap page-head">
+  {{ trilha([("Produtos", "produtos.html"), (cat.nome, None)], r) }}
+  <h1>{{ cat.nome }}</h1>
+  <p>{{ cat.texto }}</p>
+</div>
+<div class="wrap shop">
+  {{ filtros(categorias, r, atual=cat.slug) }}
+  <div>
+    {% if itens %}
+    <p class="result">{{ itens | length }} {{ "produto" if itens | length == 1 else "produtos" }}</p>
+    <div class="grid">{% for p in itens %}{{ card(p, r) }}{% endfor %}</div>
+    {% else %}
+    <div class="empty"><p><b>Linha sob consulta.</b></p><p>Os itens de {{ cat.nome | lower }} ainda não estão no catálogo on-line. Informe o tipo de serviço e as quantidades que preparamos o orçamento.</p><button class="btn" type="button" data-cart data-focus-notes>Solicitar orçamento</button></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

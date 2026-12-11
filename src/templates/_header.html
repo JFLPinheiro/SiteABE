@@ -1,0 +1,33 @@
+{% from "_icones.html" import icone %}
+<div class="top"><div class="wrap">
+  <div><span class="hide-sm">Orçamento rápido pelo WhatsApp · </span>{% if site.telefone %}<b>{{ site.telefone }}</b>{% endif %}{% if site.horarios %}<span class="hide-sm"> · Atendimento {{ site.horarios }}</span>{% endif %}</div>
+  <nav class="links" aria-label="Institucional">
+    <a href="{{ r }}sobre.html"{% if pagina == "sobre" %} aria-current="page"{% endif %}>Sobre</a>
+    <a href="{{ r }}contato.html#entrega">Entrega e retirada</a>
+    <a href="{{ r }}contato.html"{% if pagina == "contato" %} aria-current="page"{% endif %}>Contato</a>
+  </nav>
+</div></div>
+<header class="header">
+  <div class="wrap head">
+    <a class="brand" href="{{ r }}index.html" aria-label="{{ site.marca }} — página inicial"><img src="{{ r }}img/logo-norte-epis-compacto.svg" alt="{{ site.marca }} — {{ site.slogan }}" width="210" height="34"></a>
+    <form class="search" role="search" action="{{ r }}produtos.html" method="get">
+      <label class="sr" for="header-query">Buscar no catálogo</label>
+      <input id="header-query" name="busca" type="search" placeholder="O que você procura? Ex.: bota, luva, máscara PFF2" autocomplete="off">
+      <button type="submit" aria-label="Buscar">{{ icone("busca") }}</button>
+    </form>
+    <div class="head-actions">
+      {% if site.whatsapp_ok %}<a class="contact-mini" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener">{% include "_icone_whatsapp.svg" %}<span>Fale pelo WhatsApp<b>{{ site.telefone }}</b></span></a>{% endif %}
+      <button class="cart-btn" type="button" data-cart>{{ icone("orcamento") }}<span class="lbl">Meu orçamento</span><span class="count">0</span></button>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="mobile-nav" id="menu-toggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </div>
+  <nav class="catbar" aria-label="Categorias"><div class="wrap">
+    <a class="all" href="{{ r }}produtos.html"{% if pagina == "produtos" and not cat is defined %} aria-current="page"{% endif %}>{{ icone("grade") }} Todos os produtos</a>
+    {%- for c in categorias if c.total %}
+    <a href="{{ r }}produtos/{{ c.slug }}.html"{% if cat is defined and cat.slug == c.slug %} aria-current="page"{% endif %}>{{ c.curto }}</a>
+    {%- endfor %}
+  </div></nav>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu">
+    <a href="{{ r }}index.html">Início</a><a href="{{ r }}produtos.html">Todos os produtos</a><a href="{{ r }}sobre.html">Sobre</a><a href="{{ r }}contato.html#entrega">Entrega e retirada</a><a href="{{ r }}contato.html">Contato</a>
+  </nav>
+</header>

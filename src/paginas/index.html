@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "_macros.html" import vitrine, faixa_ca %}
+{% from "_icones.html" import icone %}
+{% block conteudo %}
+<div class="wrap banner" aria-roledescription="carrossel" aria-label="Destaques">
+  <div class="slides" id="slides" tabindex="0">
+    <div class="slide s1" role="group" aria-roledescription="slide" aria-label="1 de 3">
+      <div>
+        <span class="kicker">{{ site.slogan }}</span>
+        <h2>Segurança no trabalho começa com o <em>EPI certo.</em></h2>
+        <p>Botas, luvas, máscaras, protetores auditivos, óculos e vestimentas para a sua equipe, com orçamento rápido pelo WhatsApp.</p>
+        <div class="actions"><a class="btn lg" href="{{ r }}produtos.html">Ver catálogo</a><button class="btn lg white" type="button" data-cart>Pedir orçamento</button></div>
+      </div>
+      <div class="slide-art" aria-hidden="true"><img class="a1" src="{{ r }}img/produtos/bota-nobuck-marrom.svg" alt=""><img class="a2" src="{{ r }}img/produtos/colete-refletivo.svg" alt=""><img class="a3" src="{{ r }}img/produtos/luva-vaqueta.svg" alt=""></div>
+    </div>
+    <div class="slide s2" role="group" aria-roledescription="slide" aria-label="2 de 3">
+      <div>
+        <span class="kicker">Calçados de segurança</span>
+        <h2>Botas e botinas para <em>cada tipo de serviço.</em></h2>
+        <p>Nobuck, PVC, com ou sem bico de aço. Informe a numeração no orçamento e confirmamos modelo e CA.</p>
+        <div class="actions"><a class="btn lg white" href="{{ r }}produtos/calcado.html">Ver calçados</a></div>
+      </div>
+      <div class="slide-art" aria-hidden="true"><img class="a1" src="{{ r }}img/produtos/bota-bico-aco.svg" alt=""><img class="a2" src="{{ r }}img/produtos/bota-pvc.svg" alt=""><img class="a3" src="{{ r }}img/produtos/botina-bico-aco.svg" alt=""></div>
+    </div>
+    <div class="slide s3" role="group" aria-roledescription="slide" aria-label="3 de 3">
+      <div>
+        <span class="kicker">Para empresas</span>
+        <h2>Equipe toda protegida, <em>em um só pedido.</em></h2>
+        <p>Envie a lista por função ou setor, com tamanhos e quantidades. Preparamos o orçamento para compras recorrentes e reposição.</p>
+        <div class="actions"><button class="btn lg" type="button" data-cart data-focus-notes>Orçamento empresarial</button></div>
+      </div>
+      <div class="slide-art" aria-hidden="true"><img class="a1" src="{{ r }}img/produtos/abafador.svg" alt=""><img class="a2" src="{{ r }}img/produtos/mascara-pff2.svg" alt=""><img class="a3" src="{{ r }}img/produtos/oculos.svg" alt=""></div>
+    </div>
+  </div>
+  <button class="arrow prev" type="button" data-slide="-1" aria-label="Slide anterior">{{ icone("seta-esq") }}</button>
+  <button class="arrow next" type="button" data-slide="1" aria-label="Próximo slide">{{ icone("seta-dir") }}</button>
+  <div class="dots" id="dots"><button type="button" aria-label="Slide 1" aria-current="true"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button></div>
+</div>
+
+<div class="wrap benefits">
+  <div class="benefit">{{ icone("chat") }}<div><b>Orçamento pelo WhatsApp</b><span>Monte a lista e envie em segundos</span></div></div>
+  <div class="benefit">{{ icone("caminhao") }}<div><b>Retirada ou entrega</b><span>Combinadas com o atendimento</span></div></div>
+  <div class="benefit">{{ icone("empresa") }}<div><b>Atendimento a empresas</b><span>Compras por lista e reposição</span></div></div>
+  <div class="benefit">{{ icone("escudo") }}<div><b>Informação de CA</b><span>Consulte o CA de cada item</span></div></div>
+</div>
+
+<section aria-labelledby="cat-title"><div class="wrap">
+  <div class="section-head"><h2 id="cat-title">Compre por categoria</h2><a class="more" href="{{ r }}produtos.html">Ver catálogo completo →</a></div>
+  <div class="cat-circles">
+    {%- for c in categorias %}
+    <a class="cat-circle" href="{{ r }}produtos/{{ c.slug }}.html"><span class="img"><img src="{{ r }}{{ c.ilustracao }}" alt="" width="90" height="90" loading="lazy"></span>{{ c.nome }}<small>{% if c.total %}{{ c.total }} {{ "item" if c.total == 1 else "itens" }}{% else %}Sob consulta{% endif %}</small></a>
+    {%- endfor %}
+  </div>
+</div></section>
+
+{{ vitrine("Mais procurados", destaques, r, "produtos.html", "Ver todos", fundo=True) }}
+
+<section><div class="wrap promo">
+  <div class="promo-card p1" id="empresas"><h2>Compra para empresas</h2><p>Mande a lista de EPIs por função e receba o orçamento completo.</p><button class="btn white" type="button" data-cart data-focus-notes>Enviar minha lista</button><img src="{{ r }}img/produtos/blusao-raspa.svg" alt="" loading="lazy"></div>
+  <div class="promo-card p2"><h2>Proteção para as mãos</h2><p>Luvas de vaqueta, raspa, tricotadas e resistentes a corte.</p><a class="btn white" href="{{ r }}produtos/luva.html">Ver luvas</a><img src="{{ r }}img/produtos/luva-tricotada-pigmento.svg" alt="" loading="lazy"></div>
+</div></section>
+
+{% for slug in ["calcado", "vestimenta"] %}
+{% set c = categorias | selectattr("slug", "equalto", slug) | first %}
+{{ vitrine(c.nome, produtos | selectattr("categoria", "equalto", c.nome) | list, r, "produtos/" ~ slug ~ ".html", "Ver " ~ (c.nome | lower), fundo=loop.index is even) }}
+{% endfor %}
+
+{{ faixa_ca(r) }}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_macros.html" import trilha, faixa_ca %}
+{% block conteudo %}
+<div class="wrap page-head">
+  {{ trilha([("Sobre", None)], r) }}
+  <h1>Sobre a {{ site.marca }}</h1>
+  <p>{{ site.empresa }}{% if site.cidade %} · {{ site.cidade }}/{{ site.uf }}{% endif %}</p>
+</div>
+<section><div class="wrap about-grid">
+  <div>
+    <span class="eyebrow">Quem somos</span>
+    <h2>Proteção para quem trabalha</h2>
+    <p>A {{ site.marca }} fornece equipamentos de proteção individual para empresas e profissionais, com atendimento próximo, orçamento organizado e entrega ou retirada combinadas.</p>
+    <p class="help">Texto institucional inicial. Histórico, diferenciais e área de atendimento serão complementados após confirmação da empresa.</p>
+  </div>
+  <div>
+    <h3>Como trabalhamos</h3>
+    <ul class="checklist">
+      <li>Catálogo organizado por tipo de proteção.</li>
+      <li>Orçamento com itens, tamanhos e quantidades.</li>
+      <li>Disponibilidade, CA e valores confirmados pelo atendimento.</li>
+      <li>Retirada ou entrega previamente combinadas.</li>
+    </ul>
+  </div>
+</div></section>
+{{ faixa_ca() }}
+<section class="tight"><div class="wrap"><div class="cta-band">
+  <div><span class="eyebrow">Para empresas</span><h2>Compras recorrentes de EPI</h2><p>Envie sua lista por função ou setor. Ajudamos a organizar as quantidades e a reposição.</p></div>
+  <div><button class="btn" type="button" data-cart data-focus-notes>Solicitar orçamento →</button></div>
+</div></div></section>
+{% endblock %}

@@ -1,5 +1,109 @@
 # CHANGELOG
 
+## [2026-12-10] — Versão 0.4.0
+### Alterado
+- **Visual de loja/catálogo** (pedido do usuário: estilo "Loja/catálogo", falta de fotos e "parece igual a antes"):
+  - Cabeçalho de loja: busca grande, contato WhatsApp, botão "Meu orçamento" com contador; barra azul de categorias com nomes curtos; links institucionais no topo.
+  - Página inicial: banner rotativo (3 slides, setas, pontos, pausa ao interagir, respeita "reduzir movimento"), faixa de benefícios, categorias em círculos, vitrines com rolagem lateral ("Mais procurados", "Calçados", "Vestimentas"), dois banners promocionais, faixa CA com botão.
+  - Catálogo e categorias: filtro lateral de categorias (chips no celular), busca, ordenação (categoria, A→Z, Z→A, referência), grade de cards.
+  - Card de produto: imagem grande, categoria, nome, referência, "Sob consulta", botão "Adicionar ao orçamento".
+  - Página de produto: imagem grande, caixa "Preço sob consulta", quantidade com + e −, WhatsApp do item, vantagens, Descrição e Especificações, vitrine "Você também pode precisar".
+  - Orçamento mostra miniatura de cada item.
+- Fonte Poppins hospedada no próprio site (`src/static/fonts/`, ~34 KB), sem Google Fonts.
+- `src/static/css/site.css` reescrito; `src/static/js/site.js` com banner, vitrines, ordenação, filtro por categoria e quantidade +/−.
+### Adicionado
+- 27 ilustrações próprias por produto em `src/static/img/produtos/` (botas, botinas, bota PVC, palmilha, máscara PFF2, plug, abafador, óculos, protetor facial, 4 luvas, aventais, blusão, colete, mangote, perneira, 3 toucas, cinta), marcadas "Imagem ilustrativa".
+- Campo `ilustracao` em `dados/produtos.json`; campos `curto` e `ilustracao` em `dados/categorias.json`.
+- `ferramentas/gerar_ilustracoes.py` (recria as ilustrações).
+- `src/templates/_icones.html` (ícones de linha próprios).
+- Build valida se a ilustração existe.
+### Motivo
+- Dar cara de loja de EPI e mudança visual perceptível, sem fotos reais ainda.
+### Impacto
+- Mesmas URLs e dados da 0.3.0. Nenhum preço, oferta ou estoque foi criado: tudo "Sob consulta".
+- Quando houver foto real, basta preencher `"imagem"` no produto: ela substitui a ilustração automaticamente.
+### Testes realizados
+- 41 páginas abertas sem erro de JavaScript nem arquivo faltando.
+- Sem rolagem horizontal em 360, 390 e 768 px em todas as páginas.
+- Fluxos: busca ("bota" → 6), categoria lateral e chips (Luvas → 4), ordenação Z→A, quantidade +/− (3), contador do orçamento, banner (setas e pontos), menu móvel.
+- Pendente: celular real, Safari, publicação.
+### Publicação e reversão
+- Igual à 0.3.0 (GitHub Actions ou conteúdo de `dist/` na Hostinger). Reverter: commit anterior.
+### Próximos passos
+- Fotos reais (substituem as ilustrações), marcas, CA e numerações.
+
+## [2026-12-10] — Versão 0.3.0
+### Alterado
+- **Arquitetura profissional**: o site passa a ser gerado a partir de fonte separada da saída, no padrão dos geradores de site estático (Hugo/Eleventy/Jekyll).
+  - Conteúdo em `dados/` (`site.json`, `categorias.json`, `produtos.json`).
+  - Layout em modelos Jinja2 (`src/templates/` e `src/paginas/`), com componentes reutilizáveis (card, categoria, trilha, faixa CA).
+  - JavaScript em arquivo próprio (`src/static/js/site.js`), não mais dentro do HTML/Python.
+  - Site final gerado em `dist/` por `ferramentas/build.py` (substitui `ferramentas/gerar_paginas.py`).
+- Contatos agora vêm de `dados/site.json` e são escritos no HTML no build (aparecem sem JavaScript e para o Google). `js/config.js` passa a ser gerado.
+- Horário exibido como "8h às 18h" (mesmo dado de antes; dias da semana não informados).
+### Adicionado
+- Páginas separadas: `produtos.html` (catálogo com busca e filtro), `sobre.html`, `contato.html` (com entrega/retirada), `privacidade.html`, `404.html`.
+- Página própria para cada um dos 27 produtos (`produtos/<id>.html`) com ficha técnica, quantidade, botão "Perguntar sobre este item" e itens relacionados.
+- `produtos/acessorios.html` (todas as categorias com página).
+- Seção "Mais procurados" na página inicial (campo `destaque` nos produtos).
+- SEO automático ao definir o domínio: canonical, sitemap.xml, robots.txt liberado, JSON-LD (Store e BreadcrumbList), og:url/og:image absolutos. Hoje desligado (`indexar: false`).
+- Validação de dados no build (IDs, categorias, imagens, WhatsApp, domínio).
+- `.htaccess` para Hostinger: página 404, HTTPS, cache, compressão e cabeçalhos de segurança.
+- Publicação automática no GitHub Pages (`.github/workflows/publicar-github-pages.yml`).
+- `requirements.txt` (Jinja2), `.gitignore`, comando `--servir` para teste local.
+- Suporte a foto de produto (`"imagem"`), com fallback para o ícone da categoria.
+### Removido
+- `index.html`, `produtos/*.html`, `css/`, `js/`, `img/` e `favicon.ico` da raiz: agora ficam em `src/static/` e são gerados em `dist/`.
+- `ferramentas/gerar_paginas.py` (substituído por `build.py`).
+- `img/logo-original.jpg` saiu da área publicada (movido para `src/referencias/`).
+### Motivo
+- Deixar o projeto no padrão usado profissionalmente: conteúdo separado do layout, componentes reutilizáveis, páginas individuais (melhor SEO local), build com validação e publicação automática.
+### Impacto
+- Visual igual ao 0.2.0, com navegação por páginas em vez de seções.
+- Links antigos `index.html?item=` e `?categoria=` redirecionam para as páginas novas. URLs `produtos/<categoria>.html` mantidas.
+- **GitHub Pages**: depois do push, mudar Settings › Pages › Source para "GitHub Actions"; até isso, o endereço publicado fica sem `index.html` na raiz.
+- Lista de orçamento dos visitantes preservada (mesma chave `ab-orcamento-v1`).
+### Testes realizados
+- Build: 42 páginas, sem erros. Teste com domínio fictício: sitemap, robots, canonical e JSON-LD válidos.
+- Chrome 1366 px e 390 px via servidor local: sem erros de console; busca (luva → 4), filtro, adicionar na página do produto com quantidade, mensagem do WhatsApp, redirecionamentos de links antigos.
+- Pendente: celular real, Safari, GitHub Pages e Hostinger.
+### Publicação e reversão
+- Backup/commit da 0.2.0 antes. Publicar conforme README (GitHub Actions ou conteúdo de `dist/` na Hostinger).
+- Reverter: restaurar o commit da 0.2.0 e voltar a Source do Pages para "Deploy from a branch".
+### Próximos passos
+- Fotos, marcas e CA dos produtos; domínio; CNPJ; texto institucional.
+
+## [2026-12-10] — Versão 0.2.0
+### Adicionado
+- Novo logotipo Norte E.P.I.S em SVG vetorial, redesenhado a partir da proposta do Canva (design "Norte EPIS", pág. 1): `img/logo-norte-epis.svg` (completo), `img/logo-norte-epis-compacto.svg` (cabeçalho), `img/logo-norte-epis-branco.svg` (rodapé), `img/icone-norte-epis.svg`.
+- `favicon.ico` (antes referenciado e inexistente), `img/apple-touch-icon.png`, `img/og-norte-epis.png` (compartilhamento).
+- `css/site.css`: folha de estilos única para index e páginas de categoria.
+- `ferramentas/gerar_paginas.py`: gera index.html e produtos/*.html a partir de dados/produtos.json.
+- `img/acessorios.svg` (nova categoria Acessórios).
+- Botão flutuante de WhatsApp, telefone/horário no topo, rodapé com contatos, bloco informativo sobre CA (NR-6), link "Ver no mapa".
+- `versoes/2026-12-10-auditoria-v0.2.0.md`: auditoria completa e pendências.
+### Alterado
+- Identidade: Norte E.P.I.S como marca principal; "Araújo Brasílio Equipamentos de Segurança" mantido no Sobre e no rodapé. Título, descrição e mensagem do WhatsApp atualizados.
+- Paleta oficial extraída do logo: azul #0F3479 e verde #3E9636; botões #277A2C com texto branco (contraste 5,38:1).
+- Catálogo: 27 produtos (ABE-001 a ABE-027), agrupados por categoria, substituindo os 8 exemplos DEMO. Incorpora a proposta 0.1.5.
+- `produtos/*.html`: viram páginas de categoria (mesmas URLs).
+- Ícones das categorias recoloridos na nova paleta.
+- `dados/produtos.json`: nomes/categorias da 0.1.5 + descrições/materiais da 0.1.4; fotos externas removidas.
+- Faixa de demonstração única e controlada por `modoDemonstracao` em js/config.js.
+### Removido
+- `img/logo-hero.png`, `img/logo-rodape.png`, `img/logo-transparente.png`, `img/logo.webp` (logo antigo, ~450 KB). Continuam no commit anterior.
+### Motivo
+- Aplicar o novo logo e deixar o site com aparência profissional, coerente com uma empresa de EPI; corrigir os problemas da auditoria.
+### Impacto
+- Visual totalmente renovado. Peso das imagens de marca cai de ~450 KB para ~35 KB.
+- Lista de orçamento salva com IDs DEMO antigos é descartada automaticamente (IDs não existem mais).
+### Testes realizados
+- Chrome 1366 px e 390 px: sem erros no console; busca ("bota" → 6), filtro (Luvas → 4), adicionar/quantidade, detalhe, mensagem do WhatsApp, `?item=`, `?categoria=`, botão flutuante.
+- Pendente: teste em celular real, Safari e no GitHub Pages/Hostinger.
+### Publicação e reversão
+- Backup/commit antes. Enviar: index.html, favicon.ico, css/, js/, img/, produtos/, robots.txt.
+- Reverter: restaurar o commit anterior (0.1.x).
+
 ## [2026-11-09] — Versão 0.1.4
 ### Adicionado
 - 26 novos produtos no catálogo: máscara PFF2, botas, botinas, protetores auditivos, abafador, óculos, protetor facial, luvas, aventais, blusão, colete, mangote, perneira, toucas, cinta ergométrica e palmilha.

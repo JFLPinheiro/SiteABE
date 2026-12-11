@@ -1,0 +1,46 @@
+{#- Modelo base de todas as páginas. Não editar páginas geradas em dist/: edite aqui. -#}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ titulo }}</title>
+<meta name="description" content="{{ descricao }}">
+{%- if not site.indexar %}
+<meta name="robots" content="noindex,nofollow">
+{%- endif %}
+{%- if url_absoluta %}
+<link rel="canonical" href="{{ url_absoluta }}">
+<meta property="og:url" content="{{ url_absoluta }}">
+{%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{ site.marca }}">
+<meta property="og:title" content="{{ titulo }}">
+<meta property="og:description" content="{{ descricao }}">
+<meta property="og:image" content="{{ base_absoluta or r }}img/og-norte-epis.png">
+<meta name="theme-color" content="#0A2152">
+<link rel="icon" href="{{ r }}favicon.ico" sizes="any">
+<link rel="icon" href="{{ r }}img/icone-norte-epis.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ r }}img/apple-touch-icon.png">
+<link rel="stylesheet" href="{{ r }}css/site.css?v={{ site.versao }}">
+{%- for bloco in json_ld %}
+<script type="application/ld+json">{{ bloco | tojson }}</script>
+{%- endfor %}
+</head>
+<body data-pagina="{{ pagina }}">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+{%- if site.modoDemonstracao %}
+<div class="demo">Versão de demonstração · Produtos, imagens e condições comerciais em validação</div>
+{%- endif %}
+{% include "_header.html" %}
+<main id="conteudo">
+{% block conteudo %}{% endblock %}
+</main>
+{% include "_footer.html" %}
+{% include "_dialogos.html" %}
+<script src="{{ r }}js/config.js?v={{ site.versao }}"></script>
+<script src="{{ r }}js/catalogo.js?v={{ site.versao }}"></script>
+<script src="{{ r }}js/site.js?v={{ site.versao }}" defer></script>
+</body>
+</html>
