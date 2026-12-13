@@ -2,7 +2,7 @@
 <div class="foot">
   <div>
     <img src="{{ r }}img/logo-norte-epis-branco.svg" alt="{{ site.marca }}" width="210" height="43">
-    <p>Equipamentos de proteção individual para empresas e profissionais. Orçamento pelo WhatsApp, com retirada ou entrega sob consulta.</p>
+    <p>Equipamentos de proteção individual para empresas e profissionais. Orçamento pelo WhatsApp, com entrega sob consulta.</p>
   </div>
   <div><h2>Categorias</h2><ul>
     {%- for c in categorias[:6] %}<li><a href="{{ r }}produtos/{{ c.slug }}.html">{{ c.nome }}</a></li>{% endfor %}
@@ -16,7 +16,7 @@
   <div><h2>Empresa</h2><ul>
     <li><a href="{{ r }}sobre.html">Sobre</a></li>
     <li><a href="{{ r }}index.html#empresas">Para empresas</a></li>
-    <li><a href="{{ r }}contato.html#entrega">Entrega e retirada</a></li>
+    <li><a href="{{ r }}contato.html#entrega">Entrega</a></li>
     <li><a href="{{ r }}privacidade.html">Privacidade</a></li>
   </ul></div>
 </div>

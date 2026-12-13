@@ -155,7 +155,7 @@ gerar('produtos.html', 'produtos.html', f'Catálogo de EPIs | {M}',
       f'Catálogo com {len(produtos)} EPIs: calçados, luvas, máscaras, protetores auditivos, óculos e vestimentas. Orçamento pelo WhatsApp.', 'produtos')
 gerar('sobre.html', 'sobre.html', f'Sobre | {M}', f'Conheça a {M} — {site["empresa"]}. Equipamentos de proteção individual para empresas e profissionais.', 'sobre')
 gerar('contato.html', 'contato.html', f'Contato e orçamento | {M}',
-      f'Fale com a {M}: WhatsApp {site.get("telefone", "")}, {endereco_completo}. Retirada no local ou entrega sob consulta.', 'contato')
+      f'Fale com a {M}: WhatsApp {site.get("telefone", "")}, {endereco_completo}. Entrega sob consulta.', 'contato')
 gerar('privacidade.html', 'privacidade.html', f'Privacidade | {M}', f'Aviso de privacidade do site {M}.', 'privacidade')
 gerar('404.html', '404.html', f'Página não encontrada | {M}', 'Página não encontrada.', '404')
 

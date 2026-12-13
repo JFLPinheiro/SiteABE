@@ -21,17 +21,14 @@
     <dl class="contact-list">
       <dt>WhatsApp / telefone</dt><dd>{{ site.telefone or "A confirmar" }}</dd>
       <dt>E-mail</dt><dd>{% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% else %}A confirmar{% endif %}</dd>
-      <dt>Endereço para retirada</dt><dd>{% if site.endereco %}{{ site.endereco }} — {{ site.cidade }}/{{ site.uf }}{% if site.cep %}, CEP {{ site.cep }}{% endif %}{% else %}A confirmar{% endif %}</dd>
+      <dt>Endereço</dt><dd>{% if site.endereco %}{{ site.endereco }} — {{ site.cidade }}/{{ site.uf }}{% if site.cep %}, CEP {{ site.cep }}{% endif %}{% else %}A confirmar{% endif %}</dd>
       <dt>Horário</dt><dd>{{ site.horarios or "A confirmar" }}</dd>
     </dl>
     {% if mapa_url %}<a class="btn light" href="{{ mapa_url }}" target="_blank" rel="noopener">Ver no mapa →</a>{% endif %}
   </div>
 </div></section>
 <section class="soft" id="entrega"><div class="wrap">
-  <span class="eyebrow">Recebimento</span><h2>Retirada no local ou entrega</h2>
-  <div class="split">
-    <article class="panel"><span class="number">01</span><h3>Retire no local</h3><p>Combine a retirada com nossa equipe. Aguarde a confirmação de disponibilidade e do horário antes de se deslocar.</p><button class="btn light" type="button" data-cart data-mode="Retirada no local">Combinar retirada →</button></article>
-    <article class="panel"><span class="number">02</span><h3>Consulte a entrega</h3><p>Verifique com o atendimento a região atendida, o prazo e o valor do frete. A entrega depende de confirmação.</p><button class="btn light" type="button" data-cart data-mode="Entrega">Consultar entrega →</button></article>
-  </div>
+  <span class="eyebrow">Recebimento</span><h2>Entrega</h2>
+  <article class="panel"><h3>Consulte a entrega</h3><p>Verifique com o atendimento a região atendida, o prazo e o valor do frete. A entrega depende de confirmação.</p><button class="btn light" type="button" data-cart>Consultar entrega →</button></article>
 </div></section>
 {% endblock %}

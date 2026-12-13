@@ -3,7 +3,7 @@
   <div><span class="hide-sm">Orçamento rápido pelo WhatsApp · </span>{% if site.telefone %}<b>{{ site.telefone }}</b>{% endif %}{% if site.horarios %}<span class="hide-sm"> · Atendimento {{ site.horarios }}</span>{% endif %}</div>
   <nav class="links" aria-label="Institucional">
     <a href="{{ r }}sobre.html"{% if pagina == "sobre" %} aria-current="page"{% endif %}>Sobre</a>
-    <a href="{{ r }}contato.html#entrega">Entrega e retirada</a>
+    <a href="{{ r }}contato.html#entrega">Entrega</a>
     <a href="{{ r }}contato.html"{% if pagina == "contato" %} aria-current="page"{% endif %}>Contato</a>
   </nav>
 </div></div>
@@ -28,6 +28,6 @@
     {%- endfor %}
   </div></nav>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Menu">
-    <a href="{{ r }}index.html">Início</a><a href="{{ r }}produtos.html">Todos os produtos</a><a href="{{ r }}sobre.html">Sobre</a><a href="{{ r }}contato.html#entrega">Entrega e retirada</a><a href="{{ r }}contato.html">Contato</a>
+    <a href="{{ r }}index.html">Início</a><a href="{{ r }}produtos.html">Todos os produtos</a><a href="{{ r }}sobre.html">Sobre</a><a href="{{ r }}contato.html#entrega">Entrega</a><a href="{{ r }}contato.html">Contato</a>
   </nav>
 </header>

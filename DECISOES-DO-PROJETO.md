@@ -44,3 +44,6 @@
 - Fonte Poppins hospedada localmente (licença OFL), coerente com o logotipo; continua sem Google Fonts.
 - Nomes curtos de categoria (`curto`) para a barra de navegação e chips do celular.
 
+## 2026-12-12 — versão 0.4.1
+- **Somente entrega.** Não oferecer nem mencionar retirada no local em nenhuma página, mensagem ou texto (substitui as decisões anteriores sobre "entrega e retirada"). O endereço pode aparecer como informação de contato.
+

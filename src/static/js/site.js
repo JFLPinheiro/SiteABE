@@ -82,8 +82,6 @@
 
   function openQuote(mode, focusNotes) {
     if (!dialog) return;
-    if (mode) $('#mode').value = mode;
-    $('#delivery-fields').hidden = $('#mode').value !== 'Entrega';
     dialog.showModal();
     if (focusNotes) $('#notes').focus();
   }
@@ -124,10 +122,6 @@
       try { localStorage.removeItem(KEY); } catch (e) {}
       notify('Lista de itens removida.');
     });
-    $('#mode').addEventListener('change', () => {
-      $('#delivery-fields').hidden = $('#mode').value !== 'Entrega';
-      review.hidden = true;
-    });
     $('#quote-form').addEventListener('input', () => { review.hidden = true; });
 
     let prepared = '';
@@ -135,15 +129,14 @@
       e.preventDefault();
       const notes = $('#notes').value.trim();
       if (!cart.length && !notes) { notify('Adicione um item ou descreva sua necessidade nas observações.'); return; }
-      const delivery = $('#mode').value === 'Entrega';
       const place = [$('#city').value.trim(), $('#cep').value.trim()].filter(Boolean).join(' / ');
       const lines = cart.length
         ? cart.map(x => { const p = find(x.id); return `- ${p.nome} (Ref. ${p.referencia}) — ${x.qty} ${p.unidade}(s)`; }).join('\n')
         : '- Lista descrita nas observações.';
       prepared = `Olá! Gostaria de solicitar um orçamento à ${config.marca || 'Norte E.P.I.S'}.\n\n`
         + (config.modoDemonstracao ? '(Mensagem gerada na versão de demonstração do site.)\n\n' : '')
-        + `Produtos:\n${lines}\n\nRecebimento: ${$('#mode').value}`
-        + (delivery && place ? `\nCidade/CEP: ${place}` : '')
+        + `Produtos:\n${lines}\n\nRecebimento: Entrega`
+        + (place ? `\nCidade/CEP: ${place}` : '')
         + (notes ? `\nObservações: ${notes}` : '')
         + '\n\nPoderiam confirmar disponibilidade, valores, tamanhos e CA?';
       $('#message').value = prepared;

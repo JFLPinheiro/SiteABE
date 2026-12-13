@@ -23,7 +23,7 @@
     </div>
     {% if site.whatsapp_ok %}<a class="btn light wa-direct" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Olá! Gostaria de um orçamento de: ' ~ p.nome ~ ' (Ref. ' ~ p.referencia ~ ').') | urlencode }}" target="_blank" rel="noopener">{% include "_icone_whatsapp.svg" %} Perguntar sobre este item no WhatsApp</a>{% endif %}
     <ul class="perks">
-      <li>{{ icone("caminhao") }} Retirada no local ou entrega sob consulta</li>
+      <li>{{ icone("caminhao") }} Entrega sob consulta</li>
       <li>{{ icone("escudo") }} Número do CA informado no orçamento</li>
       <li>{{ icone("empresa") }} Atendimento para compras de empresas</li>
     </ul>

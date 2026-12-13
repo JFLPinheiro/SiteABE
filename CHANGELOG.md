@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## [2026-12-12] — Versão 0.4.1
+### Alterado
+- Removidas todas as informações de **retirada no local**: o atendimento passa a ser **somente com entrega** (pedido do usuário).
+  - Orçamento: removida a escolha "Retirada no local / Entrega"; campos de cidade e CEP sempre visíveis; mensagem do WhatsApp sempre com "Recebimento: Entrega".
+  - Contato: seção "Entrega" com um único bloco; "Endereço para retirada" passa a "Endereço".
+  - Menu do topo e rodapé: "Entrega e retirada" → "Entrega".
+  - Página inicial (benefício), página de produto (vantagens), Sobre, rodapé, descrição do site (`dados/site.json`) e descrição da página de contato (`ferramentas/build.py`).
+- Arquivos: `src/templates/_dialogos.html`, `_header.html`, `_footer.html`; `src/paginas/index.html`, `produto.html`, `contato.html`, `sobre.html`; `src/static/js/site.js`; `dados/site.json`; `ferramentas/build.py`.
+### Motivo
+- A empresa vai trabalhar só com entrega.
+### Impacto
+- Nenhuma outra mudança de layout, produtos ou URLs. O endereço e o link "Ver no mapa" continuam na página de contato.
+### Testes
+- Build sem erros; nenhuma ocorrência de "retirada" nas páginas geradas; orçamento gera a mensagem com cidade/CEP; botão "Consultar entrega" abre o orçamento; sem erros de JavaScript.
+### Publicação e reversão
+- Publicação automática ao entrar na `main` (GitHub Actions). Reverter: botão Revert do pull request.
+
 ## [2026-12-10] — Versão 0.4.0
 ### Alterado
 - **Visual de loja/catálogo** (pedido do usuário: estilo "Loja/catálogo", falta de fotos e "parece igual a antes"):
