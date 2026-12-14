@@ -1,0 +1,17 @@
+{
+  "nome": "Mangote raspa",
+  "categoria": "Vestimentas de proteção",
+  "referencia": "ABE-021",
+  "unidade": "unidade",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Mangote de proteção em raspa.",
+  "imagem": null,
+  "ilustracao": "img/produtos/mangote-raspa.svg",
+  "marca": "",
+  "ca": null,
+  "material": "Raspa",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

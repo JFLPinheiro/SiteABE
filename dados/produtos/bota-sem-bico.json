@@ -1,0 +1,17 @@
+{
+  "nome": "Bota sem bico",
+  "categoria": "Calçados de segurança",
+  "referencia": "ABE-004",
+  "unidade": "par",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Bota de segurança sem bico de aço.",
+  "imagem": null,
+  "ilustracao": "img/produtos/bota-sem-bico.svg",
+  "marca": "",
+  "ca": null,
+  "material": null,
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

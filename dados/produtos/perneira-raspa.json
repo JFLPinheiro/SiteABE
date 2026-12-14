@@ -1,0 +1,17 @@
+{
+  "nome": "Perneira raspa",
+  "categoria": "Vestimentas de proteção",
+  "referencia": "ABE-022",
+  "unidade": "unidade",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Perneira de proteção em raspa.",
+  "imagem": null,
+  "ilustracao": "img/produtos/perneira-raspa.svg",
+  "marca": "",
+  "ca": null,
+  "material": "Raspa",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

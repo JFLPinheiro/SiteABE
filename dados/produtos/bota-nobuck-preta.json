@@ -1,0 +1,17 @@
+{
+  "nome": "Bota nobuck preta",
+  "categoria": "Calçados de segurança",
+  "referencia": "ABE-005",
+  "unidade": "par",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Bota de segurança em nobuck na cor preta.",
+  "imagem": null,
+  "ilustracao": "img/produtos/bota-nobuck-preta.svg",
+  "marca": "",
+  "ca": null,
+  "material": "Nobuck",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "nome": "Luva vaqueta",
+  "categoria": "Luvas de proteção",
+  "referencia": "ABE-015",
+  "unidade": "par",
+  "preco": null,
+  "destaque": true,
+  "descricao": "Luva de proteção em vaqueta.",
+  "imagem": null,
+  "ilustracao": "img/produtos/luva-vaqueta.svg",
+  "marca": "",
+  "ca": null,
+  "material": "Vaqueta",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

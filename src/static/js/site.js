@@ -13,6 +13,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clean = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const find = id => products.find(p => p.id === id);
+  const brl = v => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   // caminho até a raiz do site, a partir do CSS já carregado (funciona em subpastas e no GitHub Pages)
   const cssHref = ($('link[rel="stylesheet"][href*="css/site.css"]') || {}).getAttribute?.('href') || 'css/site.css';
   const ROOT = cssHref.split('css/site.css')[0];
@@ -66,7 +67,7 @@
       ? cart.map(x => {
           const p = find(x.id);
           const img = p.imagem || p.ilustracao;
-          return `<div class="cart-item">${img ? `<img src="${esc(ROOT + img)}" alt="">` : ''}<div><b>${esc(p.nome)}</b><p class="help">Ref. ${esc(p.referencia)} · ${esc(p.unidade)}</p><button class="remove" type="button" data-remove="${esc(p.id)}">Remover</button></div><label><span class="help">Quantidade</span><br><input type="number" min="1" max="999" step="1" value="${x.qty}" data-qty="${esc(p.id)}" aria-label="Quantidade de ${esc(p.nome)}"></label></div>`;
+          return `<div class="cart-item">${img ? `<img src="${esc(ROOT + img)}" alt="">` : ''}<div><b>${esc(p.nome)}</b><p class="help">Ref. ${esc(p.referencia)} · ${esc(p.unidade)}${p.preco ? ` · ${esc(brl(p.preco))}` : ''}</p><button class="remove" type="button" data-remove="${esc(p.id)}">Remover</button></div><label><span class="help">Quantidade</span><br><input type="number" min="1" max="999" step="1" value="${x.qty}" data-qty="${esc(p.id)}" aria-label="Quantidade de ${esc(p.nome)}"></label></div>`;
         }).join('')
       : '<p class="empty">Sua lista está vazia. Adicione itens do catálogo ou descreva sua necessidade nas observações.</p>';
   }
@@ -131,7 +132,7 @@
       if (!cart.length && !notes) { notify('Adicione um item ou descreva sua necessidade nas observações.'); return; }
       const place = [$('#city').value.trim(), $('#cep').value.trim()].filter(Boolean).join(' / ');
       const lines = cart.length
-        ? cart.map(x => { const p = find(x.id); return `- ${p.nome} (Ref. ${p.referencia}) — ${x.qty} ${p.unidade}(s)`; }).join('\n')
+        ? cart.map(x => { const p = find(x.id); return `- ${p.nome} (Ref. ${p.referencia}) — ${x.qty} ${p.unidade}(s)` + (p.preco ? ` — ${brl(p.preco)} cada` : ''); }).join('\n')
         : '- Lista descrita nas observações.';
       prepared = `Olá! Gostaria de solicitar um orçamento à ${config.marca || 'Norte E.P.I.S'}.\n\n`
         + (config.modoDemonstracao ? '(Mensagem gerada na versão de demonstração do site.)\n\n' : '')

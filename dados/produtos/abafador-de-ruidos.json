@@ -1,0 +1,17 @@
+{
+  "nome": "Abafador de ruídos",
+  "categoria": "Proteção auditiva",
+  "referencia": "ABE-010",
+  "unidade": "unidade",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Abafador de ruídos para proteção auditiva.",
+  "imagem": null,
+  "ilustracao": "img/produtos/abafador.svg",
+  "marca": "",
+  "ca": null,
+  "material": null,
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

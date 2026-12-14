@@ -16,7 +16,7 @@
     <span class="cat">{{ p.categoria }}</span>
     <h3><a href="{{ r }}produtos/{{ p.id }}.html">{{ p.nome }}</a></h3>
     <span class="ref">Ref. {{ p.referencia }} · {{ p.unidade }}</span>
-    <p class="price"><b>Sob consulta</b>Valor no orçamento</p>
+    <p class="price">{% if p.preco %}<b>{{ p.preco | brl }}</b>por {{ p.unidade }}{% else %}<b>Sob consulta</b>Valor no orçamento{% endif %}</p>
     <button class="btn outline" type="button" data-add="{{ p.id }}">{{ icone("orcamento") }} Adicionar ao orçamento</button>
   </div>
 </article>

@@ -1,0 +1,17 @@
+{
+  "nome": "Protetor auditivo com cordão",
+  "categoria": "Proteção auditiva",
+  "referencia": "ABE-009",
+  "unidade": "unidade",
+  "preco": null,
+  "destaque": true,
+  "descricao": "Protetor auditivo tipo plug com cordão.",
+  "imagem": null,
+  "ilustracao": "img/produtos/protetor-plug-cordao.svg",
+  "marca": "",
+  "ca": null,
+  "material": null,
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

@@ -1,0 +1,119 @@
+# Painel administrativo — Sveltia CMS (compatível com Decap CMS)
+# Documentação: https://sveltiacms.app/en/docs
+# Cada "Salvar" grava um commit na branch main do GitHub; o GitHub Actions gera e publica o site (1–2 min).
+
+backend:
+  name: github
+  repo: JFLPinheiro/SiteABE
+  branch: main
+  # Login com botão "Entrar com GitHub": publique o "Sveltia CMS Authenticator" na Cloudflare
+  # e descomente a linha abaixo com o endereço do Worker. Sem ela, use "Entrar com token".
+  # base_url: https://sveltia-cms-auth.SEU-SUBDOMINIO.workers.dev
+  commit_messages:
+    create: "Painel: novo produto {{slug}}"
+    update: "Painel: altera produto {{slug}}"
+    delete: "Painel: remove produto {{slug}}"
+    uploadMedia: "Painel: envia foto {{path}}"
+    deleteMedia: "Painel: remove foto {{path}}"
+
+# Fotos enviadas pelo painel (o build reduz para 900 px e converte em WebP)
+# Para cada alteração virar um pedido de aprovação (pull request) em vez de publicar direto,
+# descomente a linha abaixo (exige permissão "Pull requests" no token):
+# publish_mode: editorial_workflow
+
+media_folder: src/static/img/produtos/fotos
+public_folder: /img/produtos/fotos
+
+site_url: https://jflpinheiro.github.io/SiteABE/
+locale: pt
+
+collections:
+  - name: produtos
+    label: Produtos
+    label_singular: Produto
+    description: "Nome, preço, descrição e foto dos produtos do catálogo. O layout do site não é alterado por aqui."
+    folder: dados/produtos
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: nome
+    slug: "{{slug}}"
+    summary: "{{nome}} — {{referencia}}"
+    sortable_fields: [nome, referencia, categoria, preco]
+    view_groups:
+      - label: Categoria
+        field: categoria
+    fields:
+      - label: Nome do produto
+        name: nome
+        widget: string
+      - label: Categoria
+        name: categoria
+        widget: select
+        options:
+          - "Calçados de segurança"
+          - "Luvas de proteção"
+          - "Proteção respiratória"
+          - "Proteção auditiva"
+          - "Óculos e proteção facial"
+          - "Vestimentas de proteção"
+          - "Acessórios"
+          - "Capacetes"
+          - "Trabalho em altura"
+      - label: Referência (código interno)
+        name: referencia
+        widget: string
+        hint: "Ex.: ABE-028. Use um código que ainda não exista."
+      - label: Unidade de venda
+        name: unidade
+        widget: select
+        options: [par, unidade, caixa, pacote, kit, metro]
+        default: unidade
+      - label: Preço (R$)
+        name: preco
+        widget: number
+        value_type: float
+        min: 0
+        step: 0.01
+        required: false
+        hint: "Deixe em branco para mostrar \"Sob consulta\". Use ponto ou vírgula conforme o teclado: 89.90"
+      - label: Destaque na página inicial (Mais procurados)
+        name: destaque
+        widget: boolean
+        default: false
+        required: false
+      - label: Descrição
+        name: descricao
+        widget: text
+      - label: Foto do produto
+        name: imagem
+        widget: image
+        required: false
+        hint: "Foto própria ou autorizada, fundo branco de preferência. Sem foto, aparece a ilustração."
+      - label: Marca
+        name: marca
+        widget: string
+        required: false
+      - label: CA (Certificado de Aprovação)
+        name: ca
+        widget: string
+        required: false
+        hint: "Só o número do CA válido. Em branco: \"Informado no orçamento\"."
+      - label: Material
+        name: material
+        widget: string
+        required: false
+      - label: Tamanhos / modelos
+        name: variacoes
+        widget: list
+        field:
+          label: Opção
+          name: opcao
+          widget: string
+        default: ["Confirmar modelo e tamanho com atendimento"]
+      - label: Ilustração (usada quando não há foto)
+        name: ilustracao
+        widget: string
+        required: false
+        hint: "Preenchida pela equipe técnica. Não precisa alterar."

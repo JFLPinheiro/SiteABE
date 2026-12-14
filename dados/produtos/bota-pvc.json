@@ -1,0 +1,17 @@
+{
+  "nome": "Bota PVC",
+  "categoria": "Calçados de segurança",
+  "referencia": "ABE-007",
+  "unidade": "par",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Bota de segurança em PVC.",
+  "imagem": null,
+  "ilustracao": "img/produtos/bota-pvc.svg",
+  "marca": "",
+  "ca": null,
+  "material": "PVC",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

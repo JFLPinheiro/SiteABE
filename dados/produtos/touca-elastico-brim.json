@@ -1,0 +1,17 @@
+{
+  "nome": "Touca com elástico brim",
+  "categoria": "Vestimentas de proteção",
+  "referencia": "ABE-023",
+  "unidade": "unidade",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Touca de proteção em brim com elástico.",
+  "imagem": null,
+  "ilustracao": "img/produtos/touca-elastico.svg",
+  "marca": "",
+  "ca": null,
+  "material": "Brim",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}
