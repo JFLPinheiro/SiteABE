@@ -43,7 +43,14 @@ def ler(nome):
 # ---------------------------------------------------------------- dados
 site = {k: v for k, v in ler('site.json').items() if not k.startswith('_')}
 categorias = ler('categorias.json')
-produtos = ler('produtos.json')
+# Um arquivo por produto em dados/produtos/<id>.json (editados pelo painel /admin).
+# O nome do arquivo é o id do produto e a URL da página (produtos/<id>.html).
+produtos = []
+for arq in sorted((DADOS / 'produtos').glob('*.json')):
+    with open(arq, encoding='utf-8') as f:
+        item = json.load(f)
+    item['id'] = arq.stem
+    produtos.append(item)
 
 site['caminho_base'] = os.environ.get('CAMINHO_BASE', site.get('caminho_base', '/'))  # GitHub Pages: /SiteABE/
 site['whatsapp_ok'] = bool(re.fullmatch(r'55[1-9]\d{9,10}', site.get('whatsapp', '')))
@@ -73,6 +80,13 @@ for p in produtos:
         erros.append(f'produto "{pid}": categoria "{p["categoria"]}" não existe em categorias.json')
         continue
     p['icone'] = por_nome[p['categoria']]['slug']
+    for campo in ('imagem', 'ilustracao'):  # o painel grava caminhos com "/" no início
+        if p.get(campo):
+            p[campo] = p[campo].lstrip('/')
+    if p.get('preco') in ('', None):
+        p['preco'] = None
+    elif not isinstance(p['preco'], (int, float)) or p['preco'] < 0:
+        erros.append(f'produto "{pid}": preço inválido ({p["preco"]!r})')
     if p.get('imagem') and not (SRC / 'static' / p['imagem']).exists():
         erros.append(f'produto "{pid}": imagem "{p["imagem"]}" não encontrada em src/static/')
     if p.get('ilustracao') and not (SRC / 'static' / p['ilustracao']).exists():
@@ -97,6 +111,12 @@ env = Environment(
     autoescape=select_autoescape(['html', 'svg']),
     undefined=StrictUndefined, trim_blocks=True, lstrip_blocks=True,
 )
+def brl(valor):
+    """89.9 -> 'R$ 89,90'"""
+    return 'R$ ' + f'{valor:,.2f}'.replace(',', '_').replace('.', ',').replace('_', '.')
+
+
+env.filters['brl'] = brl
 comum = dict(site=site, categorias=categorias, produtos=produtos, ano=date.today().year)
 endereco_completo = ', '.join(x for x in [site.get('endereco'), site.get('cidade'), site.get('uf')] if x)
 mapa_url = 'https://www.google.com/maps/search/?api=1&query=' + quote(endereco_completo) if site.get('endereco') else ''
@@ -147,6 +167,26 @@ if DIST.exists():
     shutil.rmtree(DIST)
 shutil.copytree(SRC / 'static', DIST)
 
+# Fotos enviadas pelo painel: reduz para no máx. 900 px e converte para WebP (fotos de celular ficam leves).
+try:
+    from PIL import Image, ImageOps
+except ImportError:
+    Image = None
+    print('   Aviso: Pillow não instalado — fotos publicadas sem otimização (pip install -r requirements.txt).')
+for p in produtos:
+    if not p.get('imagem') or Image is None:
+        continue
+    origem = SRC / 'static' / p['imagem']
+    if origem.suffix.lower() not in ('.jpg', '.jpeg', '.png', '.webp'):
+        continue
+    destino_rel = str(Path(p['imagem']).with_suffix('')) + '-900.webp'
+    with Image.open(origem) as im:
+        im = ImageOps.exif_transpose(im).convert('RGB')
+        im.thumbnail((900, 900))
+        im.save(DIST / destino_rel, 'WEBP', quality=82, method=6)
+    (DIST / p['imagem']).unlink(missing_ok=True)  # o original não vai para o site publicado
+    p['imagem'] = destino_rel
+
 M = site['marca']
 gerar('index.html', 'index.html', f'{M} | Equipamentos de Proteção Individual (EPI) em {site["cidade"]}/{site["uf"]}',
       site['descricao'], 'inicio', json_ld=[negocio_local()] if dominio else None,
@@ -155,7 +195,7 @@ gerar('produtos.html', 'produtos.html', f'Catálogo de EPIs | {M}',
       f'Catálogo com {len(produtos)} EPIs: calçados, luvas, máscaras, protetores auditivos, óculos e vestimentas. Orçamento pelo WhatsApp.', 'produtos')
 gerar('sobre.html', 'sobre.html', f'Sobre | {M}', f'Conheça a {M} — {site["empresa"]}. Equipamentos de proteção individual para empresas e profissionais.', 'sobre')
 gerar('contato.html', 'contato.html', f'Contato e orçamento | {M}',
-      f'Fale com a {M}: WhatsApp {site.get("telefone", "")}, {endereco_completo}. Retirada no local ou entrega sob consulta.', 'contato')
+      f'Fale com a {M}: WhatsApp {site.get("telefone", "")}, {endereco_completo}. Entrega sob consulta.', 'contato')
 gerar('privacidade.html', 'privacidade.html', f'Privacidade | {M}', f'Aviso de privacidade do site {M}.', 'privacidade')
 gerar('404.html', '404.html', f'Página não encontrada | {M}', 'Página não encontrada.', '404')
 
@@ -175,7 +215,7 @@ for p in produtos:
           p=p, relacionados=rel)
 
 # Arquivos gerados a partir dos dados
-campos = ('id', 'nome', 'categoria', 'referencia', 'unidade', 'marca', 'material', 'imagem', 'ilustracao')
+campos = ('id', 'nome', 'categoria', 'referencia', 'unidade', 'preco', 'marca', 'material', 'imagem', 'ilustracao')
 (DIST / 'js' / 'catalogo.js').write_text(
     '/* Gerado por ferramentas/build.py a partir de dados/produtos.json — não editar */\nwindow.CATALOG=' +
     json.dumps([{k: p.get(k) for k in campos} for p in produtos], ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
@@ -188,7 +228,7 @@ if site.get('indexar') and dominio:
     hoje = date.today().isoformat()
     urls = ''.join(f'  <url><loc>{u}</loc><lastmod>{hoje}</lastmod></url>\n' for u in paginas_sitemap)
     (DIST / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding='utf-8')
-    (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {dominio}/sitemap.xml\n', encoding='utf-8')
+    (DIST / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {dominio}/sitemap.xml\n', encoding='utf-8')
 else:
     (DIST / 'robots.txt').write_text('# Site em validação: indexação bloqueada (dados/site.json → "indexar": false)\nUser-agent: *\nDisallow: /\n', encoding='utf-8')
 

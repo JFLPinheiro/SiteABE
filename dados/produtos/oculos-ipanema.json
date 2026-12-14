@@ -1,0 +1,17 @@
+{
+  "nome": "Óculos Ipanema",
+  "categoria": "Óculos e proteção facial",
+  "referencia": "ABE-011",
+  "unidade": "unidade",
+  "preco": null,
+  "destaque": true,
+  "descricao": "Óculos de proteção Ipanema.",
+  "imagem": null,
+  "ilustracao": "img/produtos/oculos.svg",
+  "marca": "",
+  "ca": null,
+  "material": null,
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

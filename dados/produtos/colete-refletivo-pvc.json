@@ -1,0 +1,17 @@
+{
+  "nome": "Colete refletivo PVC",
+  "categoria": "Vestimentas de proteção",
+  "referencia": "ABE-020",
+  "unidade": "unidade",
+  "preco": null,
+  "destaque": true,
+  "descricao": "Colete refletivo em PVC para alta visibilidade.",
+  "imagem": null,
+  "ilustracao": "img/produtos/colete-refletivo.svg",
+  "marca": "",
+  "ca": null,
+  "material": "PVC",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "nome": "Máscara PFF2 sem válvula",
+  "categoria": "Proteção respiratória",
+  "referencia": "ABE-001",
+  "unidade": "unidade",
+  "preco": null,
+  "destaque": true,
+  "descricao": "Máscara de proteção respiratória PFF2 sem válvula.",
+  "imagem": null,
+  "ilustracao": "img/produtos/mascara-pff2.svg",
+  "marca": "",
+  "ca": null,
+  "material": null,
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

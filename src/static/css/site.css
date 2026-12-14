@@ -222,6 +222,7 @@ section{padding:44px 0}
 .product-info .ref{color:var(--muted);font-size:.86rem}
 .price-box{background:var(--soft);border-radius:14px;padding:18px 20px;margin:18px 0}
 .price-box b{display:block;font-size:1.3rem;color:var(--navy-900)}
+.price-box b small{font-size:.8rem;font-weight:500;color:var(--muted)}
 .price-box span{font-size:.85rem;color:var(--muted)}
 .buy{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap}
 .stepper{display:flex;align-items:center;border:2px solid var(--line);border-radius:10px;overflow:hidden}

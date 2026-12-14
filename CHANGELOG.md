@@ -1,5 +1,44 @@
 # CHANGELOG
 
+## [2026-12-14] — Versão 0.5.0
+### Adicionado
+- **Painel administrativo em `/admin`** (Sveltia CMS, gratuito, compatível com Decap CMS): criar, alterar e remover produtos — nome, categoria, referência, unidade, **preço**, destaque, descrição, **foto**, marca, CA, material e tamanhos. Arquivos: `src/static/admin/index.html` e `src/static/admin/config.yml`.
+- **Preço** opcional por produto: aparece no card, na página do produto, no orçamento e na mensagem do WhatsApp; sem preço continua "Sob consulta".
+- Otimização automática das fotos enviadas: reduz para 900 px e converte em WebP no build (Pillow). Pasta das fotos: `src/static/img/produtos/fotos/`.
+- `robots.txt` bloqueia `/admin/` quando a indexação for ligada.
+### Alterado
+- `dados/produtos.json` foi dividido em **um arquivo por produto**: `dados/produtos/<id>.json` (o nome do arquivo é o id e a URL). Conteúdo igual ao anterior, com o campo `preco` vazio.
+- `ferramentas/build.py`: lê a pasta de produtos, valida preço e fotos, filtro `brl` (R$ 1.234,56), publica a foto otimizada.
+- `src/templates/_macros.html`, `src/paginas/produto.html`, `src/static/js/site.js`, `src/static/css/site.css` (só o texto do preço; layout igual).
+- `requirements.txt`: Pillow.
+### Motivo
+- Permitir que o cliente altere produtos, preços e fotos sem mexer no código. Hospedagem mantida no GitHub Pages (escolha do usuário).
+### Impacto
+- Visual igual. Nenhum preço foi cadastrado: todos os produtos continuam "Sob consulta" até serem preenchidos no painel.
+- Com o painel em uso, cada "Salvar" publica o site automaticamente (ou cria pedido de aprovação, se o modo editorial for ligado).
+### Testes
+- Build com 27 produtos lidos da pasta; teste com preço (R$ 89,90 no card, na página, no orçamento e na mensagem) e foto de 3000×2400 px reduzida para WebP de 900 px; sem erros de JavaScript. Configuração do painel validada (YAML). Login no painel depende do token/Authenticator e não foi testado aqui.
+### Publicação e reversão
+- **Não publicado.** Pull request aberto sem merge, aguardando autorização. Inclui também a 0.4.1 (somente entrega).
+- Reverter: fechar o PR ou usar Revert após o merge.
+
+## [2026-12-12] — Versão 0.4.1
+### Alterado
+- Removidas todas as informações de **retirada no local**: o atendimento passa a ser **somente com entrega** (pedido do usuário).
+  - Orçamento: removida a escolha "Retirada no local / Entrega"; campos de cidade e CEP sempre visíveis; mensagem do WhatsApp sempre com "Recebimento: Entrega".
+  - Contato: seção "Entrega" com um único bloco; "Endereço para retirada" passa a "Endereço".
+  - Menu do topo e rodapé: "Entrega e retirada" → "Entrega".
+  - Página inicial (benefício), página de produto (vantagens), Sobre, rodapé, descrição do site (`dados/site.json`) e descrição da página de contato (`ferramentas/build.py`).
+- Arquivos: `src/templates/_dialogos.html`, `_header.html`, `_footer.html`; `src/paginas/index.html`, `produto.html`, `contato.html`, `sobre.html`; `src/static/js/site.js`; `dados/site.json`; `ferramentas/build.py`.
+### Motivo
+- A empresa vai trabalhar só com entrega.
+### Impacto
+- Nenhuma outra mudança de layout, produtos ou URLs. O endereço e o link "Ver no mapa" continuam na página de contato.
+### Testes
+- Build sem erros; nenhuma ocorrência de "retirada" nas páginas geradas; orçamento gera a mensagem com cidade/CEP; botão "Consultar entrega" abre o orçamento; sem erros de JavaScript.
+### Publicação e reversão
+- Publicação automática ao entrar na `main` (GitHub Actions). Reverter: botão Revert do pull request.
+
 ## [2026-12-10] — Versão 0.4.0
 ### Alterado
 - **Visual de loja/catálogo** (pedido do usuário: estilo "Loja/catálogo", falta de fotos e "parece igual a antes"):

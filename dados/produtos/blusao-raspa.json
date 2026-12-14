@@ -1,0 +1,17 @@
+{
+  "nome": "Blusão raspa",
+  "categoria": "Vestimentas de proteção",
+  "referencia": "ABE-019",
+  "unidade": "unidade",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Blusão de proteção em raspa.",
+  "imagem": null,
+  "ilustracao": "img/produtos/blusao-raspa.svg",
+  "marca": "",
+  "ca": null,
+  "material": "Raspa",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

@@ -44,3 +44,13 @@
 - Fonte Poppins hospedada localmente (licença OFL), coerente com o logotipo; continua sem Google Fonts.
 - Nomes curtos de categoria (`curto`) para a barra de navegação e chips do celular.
 
+## 2026-12-12 — versão 0.4.1
+- **Somente entrega.** Não oferecer nem mencionar retirada no local em nenhuma página, mensagem ou texto (substitui as decisões anteriores sobre "entrega e retirada"). O endereço pode aparecer como informação de contato.
+
+## 2026-12-14 — versão 0.5.0
+- **Painel administrativo:** Sveltia CMS em `/admin`, com login via GitHub (token ou Sveltia CMS Authenticator na Cloudflare). Usuários do painel: equipe técnica e o cliente.
+- **Hospedagem:** continua no GitHub Pages (decisão do usuário). Cloudflare (Workers Static Assets) é compatível com o build e fica como alternativa futura.
+- **Produtos:** um arquivo por produto em `dados/produtos/<id>.json`; o nome do arquivo é a URL e não deve ser trocado após publicado.
+- **Preço:** campo opcional; vazio = "Sob consulta". Preços só os informados pelo cliente.
+- **Publicação:** Claude só faz merge/publica quando o usuário pedir. O painel publica direto na `main` quando estiver no ar; para exigir aprovação, ativar `publish_mode: editorial_workflow`.
+

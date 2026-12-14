@@ -4,8 +4,8 @@
     <div class="notice">Adicionar itens não reserva estoque nem confirma compra. Valores, CA e disponibilidade são confirmados pelo atendimento.</div>
     <div id="cart-items"></div>
     <form id="quote-form">
-      <div class="field"><label for="mode">Como prefere receber?</label><select id="mode"><option>Retirada no local</option><option>Entrega</option></select></div>
-      <div id="delivery-fields" hidden>
+      <p class="help">Entrega: informe a cidade e o CEP para consultarmos prazo e frete.</p>
+      <div id="delivery-fields">
         <div class="field"><label for="city">Cidade / UF (opcional)</label><input id="city" maxlength="100" autocomplete="address-level2"></div>
         <div class="field"><label for="cep">CEP (opcional)</label><input id="cep" inputmode="numeric" maxlength="9" pattern="[0-9]{5}-?[0-9]{3}" placeholder="00000-000" autocomplete="postal-code"></div>
       </div>

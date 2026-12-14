@@ -1,0 +1,17 @@
+{
+  "nome": "Luva mista raspa",
+  "categoria": "Luvas de proteção",
+  "referencia": "ABE-016",
+  "unidade": "par",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Luva mista com raspa para proteção das mãos.",
+  "imagem": null,
+  "ilustracao": "img/produtos/luva-mista-raspa.svg",
+  "marca": "",
+  "ca": null,
+  "material": "Mista com raspa",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

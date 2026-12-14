@@ -9,7 +9,7 @@ Versão da estrutura: **0.4.0 · 10/12/2026** (0.4.0 acrescenta `fonts/`, `img/p
 ├── dados/                           ← CONTEÚDO (edite aqui)
 │   ├── site.json                    ← marca, contatos, domínio, indexação, versão
 │   ├── categorias.json              ← categorias: ordem, slug (URL), texto
-│   └── produtos.json                ← produtos
+│   └── produtos/<id>.json           ← um arquivo por produto (painel /admin)
 ├── src/                             ← CÓDIGO-FONTE
 │   ├── paginas/                     ← uma página por arquivo (modelos Jinja2)
 │   │   ├── index.html               → dist/index.html
@@ -24,11 +24,13 @@ Versão da estrutura: **0.4.0 · 10/12/2026** (0.4.0 acrescenta `fonts/`, `img/p
 │   │   ├── _icones.html             ← ícones de linha
 │   │   └── _icone_whatsapp.svg
 │   ├── static/                      ← copiado como está para dist/
+│   │   ├── admin/                   ← painel administrativo (index.html + config.yml)
 │   │   ├── css/site.css
 │   │   ├── js/site.js               ← menu, orçamento, filtro do catálogo
 │   │   ├── fonts/                   ← Poppins (woff, licença OFL)
 │   │   ├── img/                     ← logos, ícones de categoria, og
-│   │   ├── img/produtos/            ← ilustrações por produto (e futuras fotos)
+│   │   ├── img/produtos/            ← ilustrações por produto
+│   │   ├── img/produtos/fotos/      ← fotos enviadas pelo painel (otimizadas no build)
 │   │   └── favicon.ico
 │   ├── servidor/htaccess.txt        ← vira dist/.htaccess (Hostinger/Apache)
 │   └── referencias/logo-original.jpg← histórico, não publicado
@@ -37,7 +39,7 @@ Versão da estrutura: **0.4.0 · 10/12/2026** (0.4.0 acrescenta `fonts/`, `img/p
 │   └── gerar_ilustracoes.py         ← recria as ilustrações SVG dos produtos
 ├── dist/                            ← GERADO — não editar, não versionar (.gitignore)
 ├── versoes/                         ← registros datados de entregas e auditorias
-├── requirements.txt                 ← dependência: Jinja2
+├── requirements.txt                 ← dependências: Jinja2 e Pillow
 ├── .gitignore
 ├── CHANGELOG.md
 ├── DECISOES-DO-PROJETO.md

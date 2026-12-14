@@ -1,0 +1,17 @@
+{
+  "nome": "Palmilha de EVA",
+  "categoria": "Calçados de segurança",
+  "referencia": "ABE-027",
+  "unidade": "par",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Palmilha de EVA para calçados.",
+  "imagem": null,
+  "ilustracao": "img/produtos/palmilha-eva.svg",
+  "marca": "",
+  "ca": null,
+  "material": "EVA",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

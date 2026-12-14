@@ -11,7 +11,7 @@
     <a class="cat" href="{{ r }}produtos/{{ p.icone }}.html">{{ p.categoria }}</a>
     <h1>{{ p.nome }}</h1>
     <span class="ref">Ref. {{ p.referencia }} · vendido por {{ p.unidade }}</span>
-    <div class="price-box"><b>Preço sob consulta</b><span>Adicione ao orçamento e receba valores, disponibilidade e CA pelo WhatsApp.</span></div>
+    <div class="price-box">{% if p.preco %}<b>{{ p.preco | brl }} <small>por {{ p.unidade }}</small></b><span>Adicione ao orçamento e confirme disponibilidade, tamanho e CA pelo WhatsApp.</span>{% else %}<b>Preço sob consulta</b><span>Adicione ao orçamento e receba valores, disponibilidade e CA pelo WhatsApp.</span>{% endif %}</div>
     <div class="buy">
       <div class="stepper">
         <button type="button" data-step="-1" aria-label="Diminuir quantidade">−</button>
@@ -23,7 +23,7 @@
     </div>
     {% if site.whatsapp_ok %}<a class="btn light wa-direct" href="https://wa.me/{{ site.whatsapp }}?text={{ ('Olá! Gostaria de um orçamento de: ' ~ p.nome ~ ' (Ref. ' ~ p.referencia ~ ').') | urlencode }}" target="_blank" rel="noopener">{% include "_icone_whatsapp.svg" %} Perguntar sobre este item no WhatsApp</a>{% endif %}
     <ul class="perks">
-      <li>{{ icone("caminhao") }} Retirada no local ou entrega sob consulta</li>
+      <li>{{ icone("caminhao") }} Entrega sob consulta</li>
       <li>{{ icone("escudo") }} Número do CA informado no orçamento</li>
       <li>{{ icone("empresa") }} Atendimento para compras de empresas</li>
     </ul>

@@ -1,0 +1,17 @@
+{
+  "nome": "Luva resistente a corte",
+  "categoria": "Luvas de proteção",
+  "referencia": "ABE-013",
+  "unidade": "par",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Luva de proteção resistente a corte.",
+  "imagem": null,
+  "ilustracao": "img/produtos/luva-corte.svg",
+  "marca": "",
+  "ca": null,
+  "material": null,
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

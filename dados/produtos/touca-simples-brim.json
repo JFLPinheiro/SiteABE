@@ -1,0 +1,17 @@
+{
+  "nome": "Touca simples brim",
+  "categoria": "Vestimentas de proteção",
+  "referencia": "ABE-024",
+  "unidade": "unidade",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Touca simples de proteção em brim.",
+  "imagem": null,
+  "ilustracao": "img/produtos/touca-simples.svg",
+  "marca": "",
+  "ca": null,
+  "material": "Brim",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

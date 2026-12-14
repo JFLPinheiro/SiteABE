@@ -1,0 +1,17 @@
+{
+  "nome": "Bota com bico de aço",
+  "categoria": "Calçados de segurança",
+  "referencia": "ABE-003",
+  "unidade": "par",
+  "preco": null,
+  "destaque": true,
+  "descricao": "Bota de segurança com bico de aço.",
+  "imagem": null,
+  "ilustracao": "img/produtos/bota-bico-aco.svg",
+  "marca": "",
+  "ca": null,
+  "material": null,
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}

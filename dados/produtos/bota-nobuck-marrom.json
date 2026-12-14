@@ -1,0 +1,17 @@
+{
+  "nome": "Bota nobuck marrom",
+  "categoria": "Calçados de segurança",
+  "referencia": "ABE-002",
+  "unidade": "par",
+  "preco": null,
+  "destaque": false,
+  "descricao": "Bota de segurança em nobuck na cor marrom.",
+  "imagem": null,
+  "ilustracao": "img/produtos/bota-nobuck-marrom.svg",
+  "marca": "",
+  "ca": null,
+  "material": "Nobuck",
+  "variacoes": [
+    "Confirmar modelo e tamanho com atendimento"
+  ]
+}
