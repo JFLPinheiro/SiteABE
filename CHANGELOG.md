@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [2026-12-14] — Versão 0.5.1
+### Adicionado
+- `wrangler.jsonc`: configuração para hospedar na **Cloudflare (Workers Static Assets)**. O `npx wrangler deploy` do Workers Builds passa a rodar `python ferramentas/build.py` e publicar a pasta `dist/`, com a página 404 do site.
+### Motivo
+- O deploy na Cloudflare falhava com "Could not detect a directory containing static files": o site é gerado em `dist/` e a Cloudflare não sabia rodar o build nem onde estavam os arquivos.
+### Impacto
+- Nenhuma mudança no site. O GitHub Pages continua funcionando em paralelo.
+- O campo `name` do `wrangler.jsonc` precisa ser igual ao nome do Worker no painel da Cloudflare (definido como `siteabe`).
+### Testes
+- Build local sem erros (43 páginas); configuração conferida com a documentação do Wrangler. O deploy real depende do painel da Cloudflare.
+### Publicação e reversão
+- Pull request, sem merge até autorização. Reverter: remover `wrangler.jsonc`.
+
 ## [2026-12-14] — Versão 0.5.0
 ### Adicionado
 - **Painel administrativo em `/admin`** (Sveltia CMS, gratuito, compatível com Decap CMS): criar, alterar e remover produtos — nome, categoria, referência, unidade, **preço**, destaque, descrição, **foto**, marca, CA, material e tamanhos. Arquivos: `src/static/admin/index.html` e `src/static/admin/config.yml`.

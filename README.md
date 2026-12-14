@@ -109,6 +109,14 @@ Em `src/static/admin/config.yml`, descomente `publish_mode: editorial_workflow`.
 2. Daí em diante, cada `git push` na branch `main` gera e publica o site sozinho (arquivo `.github/workflows/publicar-github-pages.yml`).
 3. Acompanhe em **Actions**. Endereço: https://jflpinheiro.github.io/SiteABE/
 
+### Cloudflare (Workers)
+
+1. No painel da Cloudflare: **Workers & Pages › Create › Import a repository** → `JFLPinheiro/SiteABE`.
+2. Nome do Worker: **`siteabe`** (igual ao `name` do `wrangler.jsonc`; se usar outro nome, altere o arquivo).
+3. Build command: deixe **em branco** (o `wrangler.jsonc` já roda o build). Deploy command: `npx wrangler deploy`.
+4. Cada push na `main` publica sozinho. Domínio próprio: **Settings › Domains & Routes**.
+5. Ao usar domínio próprio, preencha `"dominio"` em `dados/site.json` e ajuste o `site_url` em `src/static/admin/config.yml`.
+
 ### Hostinger
 
 1. Faça backup do `public_html` atual (Gerenciador de Arquivos › compactar › baixar).

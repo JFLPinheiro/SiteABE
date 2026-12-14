@@ -54,3 +54,6 @@
 - **Preço:** campo opcional; vazio = "Sob consulta". Preços só os informados pelo cliente.
 - **Publicação:** Claude só faz merge/publica quando o usuário pedir. O painel publica direto na `main` quando estiver no ar; para exigir aprovação, ativar `publish_mode: editorial_workflow`.
 
+## 2026-12-14 — versão 0.5.1
+- Hospedagem também na **Cloudflare (Workers Static Assets)**, conectada ao repositório pelo usuário. Configuração em `wrangler.jsonc` (Worker `siteabe`, build `python ferramentas/build.py`, pasta `dist/`). GitHub Pages segue ativo até o usuário decidir qual manter.
+

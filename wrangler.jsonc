@@ -1,0 +1,16 @@
+// Hospedagem na Cloudflare (Workers Static Assets).
+// A cada push, o Workers Builds roda "npx wrangler deploy": o wrangler executa o build abaixo
+// e publica a pasta dist/. O "name" precisa ser IGUAL ao nome do Worker no painel da Cloudflare.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "siteabe",
+  "compatibility_date": "2026-12-14",
+  "build": {
+    "command": "python ferramentas/build.py"
+  },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
