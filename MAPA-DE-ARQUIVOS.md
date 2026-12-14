@@ -39,6 +39,7 @@ Versão da estrutura: **0.4.0 · 10/12/2026** (0.4.0 acrescenta `fonts/`, `img/p
 │   └── gerar_ilustracoes.py         ← recria as ilustrações SVG dos produtos
 ├── dist/                            ← GERADO — não editar, não versionar (.gitignore)
 ├── versoes/                         ← registros datados de entregas e auditorias
+├── wrangler.jsonc                   ← hospedagem na Cloudflare (build + pasta dist/)
 ├── requirements.txt                 ← dependências: Jinja2 e Pillow
 ├── .gitignore
 ├── CHANGELOG.md
